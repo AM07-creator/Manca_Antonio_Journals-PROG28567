@@ -21,6 +21,9 @@ public class PlayerController : MonoBehaviour
     [Header("Vertical")]
     public float apexHeight = 3f;
     public float apexTime = 0.5f;
+    public float coyoteTime = 0.15f;
+
+    private float coyoteTimeCounter;
 
     [Header("Ground Checking")]
     public Vector2 groundCheckOffset = new (0f, -0.65f);
@@ -59,7 +62,16 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        CheckForGround();
+		if (isGrounded)
+		{
+			coyoteTimeCounter = coyoteTime;
+		}
+		else
+		{
+			coyoteTimeCounter -= Time.deltaTime;
+		}
+
+		CheckForGround();
 
         Vector2 playerInput = new ();
 
@@ -79,8 +91,14 @@ public class PlayerController : MonoBehaviour
         {
             isJumping = true;
         }
+        //Ensure that when the required key is pressed and we are able to trigger coyote time, that you can't jump again by setting the timer back to 0
+		if (keyboard.spaceKey.wasPressedThisFrame && coyoteTimeCounter > 0f)
+		{
+			isJumping = true;
+			coyoteTimeCounter = 0f;
+		}
 
-        MovementUpdate(playerInput);
+		MovementUpdate(playerInput);
     }
 
     private void MovementUpdate(Vector2 playerInput)
