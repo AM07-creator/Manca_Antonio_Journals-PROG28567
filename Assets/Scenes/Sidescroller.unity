@@ -1752,6 +1752,26 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
+  - first: {x: -24, y: -2, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 7
+      m_TileSpriteIndex: 7
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
+  - first: {x: -23, y: -2, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 6
+      m_TileSpriteIndex: 6
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
   - first: {x: -20, y: -2, z: 0}
     second:
       serializedVersion: 2
@@ -1996,9 +2016,9 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 09f4d5e05d765d24d9a49c59627fcf9f, type: 2}
   - m_RefCount: 18
     m_Data: {fileID: 11400000, guid: 33576fcab16230048840905d61f04fb6, type: 2}
-  - m_RefCount: 3
+  - m_RefCount: 4
     m_Data: {fileID: 11400000, guid: 25879a22a7c39b84bbdffe6df8ec3d80, type: 2}
-  - m_RefCount: 3
+  - m_RefCount: 4
     m_Data: {fileID: 11400000, guid: 527c56df4c8c88543bbd749216176b1c, type: 2}
   - m_RefCount: 0
     m_Data: {fileID: 0}
@@ -2015,14 +2035,14 @@ Tilemap:
     m_Data: {fileID: -1519932115, guid: e445ff80d05afac4082440f52845ad7a, type: 3}
   - m_RefCount: 18
     m_Data: {fileID: 63349221, guid: e445ff80d05afac4082440f52845ad7a, type: 3}
-  - m_RefCount: 3
+  - m_RefCount: 4
     m_Data: {fileID: 985218809, guid: e445ff80d05afac4082440f52845ad7a, type: 3}
-  - m_RefCount: 3
+  - m_RefCount: 4
     m_Data: {fileID: 81161395, guid: e445ff80d05afac4082440f52845ad7a, type: 3}
   - m_RefCount: 0
     m_Data: {fileID: 0}
   m_TileMatrixArray:
-  - m_RefCount: 94
+  - m_RefCount: 96
     m_Data:
       e00: 1
       e01: 0
@@ -2059,7 +2079,7 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 94
+  - m_RefCount: 96
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
@@ -2158,6 +2178,14 @@ CompositeCollider2D:
         Y: -80070840
       - X: -70000000
         Y: -80070840
+    - - X: -220000000
+        Y: -9445837
+      - X: -240000000
+        Y: -9445837
+      - X: -240000000
+        Y: -20070836
+      - X: -220000000
+        Y: -20070836
     - - X: -160000000
         Y: -9445837
       - X: -200000000
@@ -2188,6 +2216,10 @@ CompositeCollider2D:
       - {x: -16.000029, y: -0.9445837}
       - {x: -20, y: -0.94461304}
       - {x: -19.999971, y: -2.0070837}
+    - - {x: -22.000029, y: -2.0070837}
+      - {x: -22.000029, y: -0.9445837}
+      - {x: -24, y: -0.94461304}
+      - {x: -23.999971, y: -2.0070837}
   m_VertexDistance: 0.0005
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
@@ -2598,7 +2630,7 @@ Transform:
   m_GameObject: {fileID: 1867138371}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.78, y: -1.31, z: 0}
+  m_LocalPosition: {x: -12.97, y: -2.71, z: 0}
   m_LocalScale: {x: 0.4387, y: 0.4387, z: 0.4387}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5373,6 +5405,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   body2D: {fileID: 380324919920706560}
+  playerCollision: {fileID: 0}
   maxSpeed: 5
   accelerationTime: 0.25
   decelerationTime: 0.15
@@ -5382,6 +5415,11 @@ MonoBehaviour:
   groundCheckOffset: {x: 0, y: -0.65}
   groundCheckSize: {x: 0.5, y: 0.1}
   groundCheckMask:
+    serializedVersion: 2
+    m_Bits: 8
+  dashDistance: 3
+  dashCD: 1
+  dashMask:
     serializedVersion: 2
     m_Bits: 8
 --- !u!4 &380324919920706566 stripped
