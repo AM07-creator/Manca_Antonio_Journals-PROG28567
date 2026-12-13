@@ -24,11 +24,11 @@ public class PlayerController : MonoBehaviour
     public float apexTime = 0.5f;
     public float coyoteTime = 0.15f;
 
-    private float coyoteTimeCounter;
+	private float coyoteTimeCounter;
 
     [Header("Ground Checking")]
     public Vector2 groundCheckOffset = new (0f, -0.65f);
-    public Vector2 groundCheckSize = new(0.5f, 0.1f);
+    public Vector2 groundCheckSize = new(1f, 0.1f);
     public LayerMask groundCheckMask;
 
     [Header("Dash")]
@@ -207,7 +207,7 @@ public class PlayerController : MonoBehaviour
             groundCheckMask);
     }
 
-    public bool IsWalking()
+	public bool IsWalking()
     {
         return velocity.x != 0;
     }
@@ -225,5 +225,5 @@ public class PlayerController : MonoBehaviour
     public void OnDrawGizmos()
     {
         Gizmos.DrawWireCube(transform.position + (Vector3)groundCheckOffset, groundCheckSize);
-    }
+	}
 }

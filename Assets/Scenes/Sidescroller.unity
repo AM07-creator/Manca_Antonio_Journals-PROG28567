@@ -5413,7 +5413,7 @@ MonoBehaviour:
   apexTime: 0.5
   coyoteTime: 0.15
   groundCheckOffset: {x: 0, y: -0.65}
-  groundCheckSize: {x: 0.5, y: 0.1}
+  groundCheckSize: {x: 1, y: 0.1}
   groundCheckMask:
     serializedVersion: 2
     m_Bits: 8
